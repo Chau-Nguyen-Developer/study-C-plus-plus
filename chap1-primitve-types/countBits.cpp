@@ -10,16 +10,16 @@ int main()
     std::cout << "In binary format, your number has " << countBits(userInput) << " digit(s) 1." << std::endl;
     return 0;
  }
- short countBits(unsigned int x)
+ short countBits(unsigned int givenNumber)
  {
     short numberOfBits = 0;
-    while(x)
+    while(givenNumber)
     {
         //Starting with the least-significant bit. 
         //Use AND operator with number 1 to reveal only the last digit and masking the rest of digits to zero.
-        numberOfBits = numberOfBits + (x & 1); 
+        numberOfBits = numberOfBits + (givenNumber & 1); 
         //Shift to the right one position to obtain the next digit. (side effect: x also got divided by 2)
-        x = x >> 1; 
+        givenNumber = givenNumber >> 1; 
     }
     return numberOfBits;
  }
